@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>使い方ずかん — タグの組み方の見本 | ポンとにっき</title>
+<meta name="description" content="日記アプリ「ポンとにっき」のタグの組み方の見本集です。推し活・ごはん・運動・仕事・育児。まねするだけで始められます。">
+<style>
+  :root {
+    color-scheme: light;
+    --accent: #4a7dbd;
+    --accent-dark: #2f5687;
+    --text: #333333;
+    --muted: #666666;
+    --line: #dddddd;
+    --panel: #f3f6fb;
+  }
+  body {
+    margin: 0;
+    padding: 0 0 4rem;
+    background: #ffffff;
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+    line-height: 1.9;
+  }
+  .hero {
+    background: var(--accent);
+    color: #ffffff;
+    padding: 2.5rem 1.25rem 2.2rem;
+    text-align: center;
+  }
+  .hero .icon {
+    width: 96px;
+    height: 96px;
+    border-radius: 22px;
+    overflow: hidden;
+    margin: 0 auto 1rem;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  }
+  .hero .icon svg { display: block; width: 100%; height: 100%; }
+  .hero h1 {
+    font-size: 1.6rem;
+    margin: 0 0 0.3rem;
+    line-height: 1.4;
+  }
+  .hero .sub {
+    font-size: 1rem;
+    margin: 0 0 0.8rem;
+    opacity: 0.95;
+  }
+  .hero .lead {
+    font-size: 0.95rem;
+    margin: 0 auto;
+    max-width: 30em;
+    opacity: 0.95;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+  h2 {
+    font-size: 1.15rem;
+    color: var(--accent);
+    margin-top: 2.4rem;
+    margin-bottom: 0.6rem;
+    border-left: 4px solid var(--accent);
+    padding-left: 0.6rem;
+  }
+  h3 {
+    font-size: 1rem;
+    color: var(--text);
+    margin-top: 1.4rem;
+    margin-bottom: 0.4rem;
+  }
+  p { margin: 0.8rem 0; }
+  ul { margin: 0.8rem 0; padding-left: 1.4rem; }
+  li { margin: 0.4rem 0; }
+  a { color: var(--accent); word-break: break-all; }
+  .features {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: grid;
+    gap: 0.7rem;
+  }
+  .features li {
+    background: var(--panel);
+    border-radius: 12px;
+    padding: 0.8rem 1rem;
+    margin: 0;
+  }
+  .features b { color: var(--accent-dark); }
+  table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  col.label { width: 24%; }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 0.5rem 0.6rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: var(--panel); font-weight: bold; }
+  .faq dt {
+    font-weight: bold;
+    margin-top: 1.2rem;
+  }
+  .faq dt::before { content: "Q. "; color: var(--accent); }
+  .faq dd {
+    margin: 0.3rem 0 0;
+  }
+  .faq dd::before { content: "A. "; color: var(--accent); font-weight: bold; }
+  .stores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 0.8rem 0;
+  }
+  .stores a {
+    display: inline-block;
+    background: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 999px;
+    padding: 0.55rem 1.1rem;
+    word-break: keep-all;
+  }
+  .stores a.sub { background: #ffffff; color: var(--accent); border: 2px solid var(--accent); }
+  .contact {
+    background: var(--panel);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+  }
+  .note {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  footer {
+    max-width: 720px;
+    margin: 3rem auto 0;
+    padding: 1.5rem 1.25rem 0;
+    border-top: 1px solid var(--line);
+    font-size: 0.85rem;
+    color: #888888;
+    text-align: center;
+  }
+  footer a { color: var(--accent); }
+  .lang { max-width: 720px; margin: 0 auto; padding: 0.6rem 1.25rem 0; text-align: right; font-size: 0.85rem; }
+  .lang a { color: var(--accent); }
+  .toc { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; padding: 0; list-style: none; }
+  .toc li { margin: 0; }
+  .toc a { display: inline-block; background: var(--panel); color: var(--accent-dark); text-decoration: none; font-weight: bold; border-radius: 999px; padding: 0.35rem 0.9rem; word-break: keep-all; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0; padding: 0; list-style: none; }
+  .tags li { margin: 0; background: var(--accent); color: #ffffff; font-weight: bold; border-radius: 999px; padding: 0.15rem 0.8rem; font-size: 0.95rem; }
+  .shots { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 1rem 0 0.3rem; align-items: flex-start; }
+  .shots figure { margin: 0; flex: 1 1 240px; max-width: 330px; }
+  .shots img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); }
+  .shots figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 0.3rem; }
+  .tip { background: var(--panel); border-radius: 12px; padding: 0.7rem 1rem; }
+  .tip b { color: var(--accent-dark); }
+  ol { margin: 0.8rem 0; padding-left: 1.4rem; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="icon" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+      <rect width="1024" height="1024" fill="#4a7dbd"/>
+      <circle cx="880" cy="150" r="340" fill="#5b8ac6" opacity="0.55"/>
+      <circle cx="120" cy="900" r="300" fill="#4170ab" opacity="0.6"/>
+      <g stroke="#ffd166" stroke-width="34" stroke-linecap="round" fill="none">
+        <path d="M715 205 L775 130"/>
+        <path d="M790 300 L885 260"/>
+        <path d="M600 155 L618 65"/>
+      </g>
+      <g transform="rotate(-8 512 560)">
+        <rect x="182" y="380" width="660" height="360" rx="180" fill="#2f5687" opacity="0.35" transform="translate(16 22)"/>
+        <rect x="182" y="380" width="660" height="360" rx="180" fill="#ffffff"/>
+        <g fill="#4a7dbd" transform="translate(512 560)">
+          <g transform="skewX(-8)">
+            <rect x="-150" y="-70" width="300" height="52" rx="26"/>
+            <rect x="-150" y="22" width="300" height="52" rx="26"/>
+            <rect x="-86" y="-140" width="52" height="280" rx="26"/>
+            <rect x="36" y="-140" width="52" height="280" rx="26"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <h1>使い方ずかん</h1>
+  <p class="sub">タグの組み方の見本</p>
+  <p class="lead">まねするだけで始められる、タグの組み方を集めました。《ポンとにっき》は、タグをポンと押すだけの日記アプリです。</p>
+</header>
+<p class="lang"><a href="./diary.html">← ポンとにっきの紹介ページへ</a></p>
+
+<main>
+  <ul class="toc"><li><a href="#oshi">推し活</a></li><li><a href="#gohan">ごはん</a></li><li><a href="#undo">運動</a></li><li><a href="#shigoto">仕事のふりかえり</a></li><li><a href="#ikuji">育児</a></li></ul>
+  <p class="note">このページの画面はすべて作例です。</p>
+
+  <h2 id="oshi">推し活</h2>
+  <p>ライブや配信の日を、あとから見返したい人に。</p>
+  <h3>タグの組み方</h3>
+  <ul class="tags"><li>#ライブ</li><li>#配信みた</li><li>#グッズ</li><li>#聖地めぐり</li><li>#推し誕</li></ul>
+  <div class="shots">
+    <figure><img src="./zukan/oshi-calendar.jpg" alt="推し活の作例: 月のカレンダー" loading="lazy"><figcaption>月のカレンダー(作例)</figcaption></figure>
+    <figure><img src="./zukan/oshi-card.jpg" alt="推し活の作例: きょうの1枚カード" loading="lazy"><figcaption>きょうの1枚カード(作例)</figcaption></figure>
+  </div>
+  <p class="tip"><b>ひとことのこつ</b>: ライブの日は「予定」に絵文字🎤を入れて、お知らせの時刻を決めておけます。</p>
+
+  <h2 id="gohan">ごはん</h2>
+  <p>食べたものを、写真1枚で残したい人に。</p>
+  <h3>タグの組み方</h3>
+  <ul class="tags"><li>#自炊</li><li>#外食</li><li>#お弁当</li><li>#新しい店</li><li>#おやつ</li></ul>
+  <div class="shots">
+    <figure><img src="./zukan/gohan-calendar.jpg" alt="ごはんの作例: 月のカレンダー" loading="lazy"><figcaption>月のカレンダー(作例)</figcaption></figure>
+    <figure><img src="./zukan/gohan-card.jpg" alt="ごはんの作例: きょうの1枚カード" loading="lazy"><figcaption>きょうの1枚カード(作例)</figcaption></figure>
+  </div>
+  <p class="tip"><b>ひとことのこつ</b>: 写真を1枚「一押し」にすると、カレンダーのマスに並びます。「きょうの1枚カード」にして保存もできます。</p>
+
+  <h2 id="undo">運動</h2>
+  <p>やった日と休んだ日を、どちらも残したい人に。</p>
+  <h3>タグの組み方</h3>
+  <ul class="tags"><li>#筋トレ</li><li>#ランニング</li><li>#ストレッチ</li><li>#休養日</li><li>#自己ベスト</li></ul>
+  <div class="shots">
+    <figure><img src="./zukan/undo-calendar.jpg" alt="運動の作例: 月のカレンダー" loading="lazy"><figcaption>月のカレンダー(作例)</figcaption></figure>
+    <figure><img src="./zukan/undo-card.jpg" alt="運動の作例: きょうの1枚カード" loading="lazy"><figcaption>きょうの1枚カード(作例)</figcaption></figure>
+  </div>
+  <p class="tip"><b>ひとことのこつ</b>: 「日課チェック」に入れておくと、連続で達成した日数も数えられます。</p>
+
+  <h2 id="shigoto">仕事のふりかえり</h2>
+  <p>どんな月だったかを、月末にざっと見たい人に。</p>
+  <h3>タグの組み方</h3>
+  <ul class="tags"><li>#集中できた</li><li>#会議多め</li><li>#在宅</li><li>#ほめられた</li><li>#やらかした</li></ul>
+  <div class="shots">
+    <figure><img src="./zukan/shigoto-ranking.jpg" alt="仕事のふりかえりの作例: よく使ったタグのランキング" loading="lazy"><figcaption>よく使ったタグのランキング(作例)</figcaption></figure>
+    <figure><img src="./zukan/shigoto-card.jpg" alt="仕事のふりかえりの作例: きょうの1枚カード" loading="lazy"><figcaption>きょうの1枚カード(作例)</figcaption></figure>
+  </div>
+  <p class="tip"><b>ひとことのこつ</b>: 「ふりかえりロック」をかけると、過去の日記をパスコードと生体認証で保護できます。</p>
+
+  <h2 id="ikuji">育児</h2>
+  <p>文章を書く時間がない日も、ひとこと残したい人に。</p>
+  <h3>タグの組み方</h3>
+  <ul class="tags"><li>#はじめて</li><li>#よく寝た</li><li>#ごきげん</li><li>#おでかけ</li><li>#病院</li></ul>
+  <div class="shots">
+    <figure><img src="./zukan/ikuji-calendar.jpg" alt="育児の作例: 月のカレンダー" loading="lazy"><figcaption>月のカレンダー(作例)</figcaption></figure>
+    <figure><img src="./zukan/ikuji-card.jpg" alt="育児の作例: きょうの1枚カード" loading="lazy"><figcaption>きょうの1枚カード(作例)</figcaption></figure>
+  </div>
+  <p class="tip"><b>ひとことのこつ</b>: タグが増えてきたら「フォルダ」に分けると、押したいタグをすぐ見つけられます。</p>
+
+  <h2 id="start">はじめ方</h2>
+  <ol>
+    <li>アプリの「設定」を開きます。</li>
+    <li>「タグの管理」を開きます。</li>
+    <li>タグの名前を入れて「タグを追加」を押します。</li>
+  </ol>
+  <p>「#がんばった」「#まったり」などの定番タグは、最初から入っています。自分のタグと一緒に使えます。</p>
+  <p class="note">自分のタグは、広告つき版は10個まで(広告の視聴で増やせます)、買い切り版は無制限です。このページの見本は、どれも自分のタグ5個で組んでいます。</p>
+
+  <h2 id="share">あなたの組み方も見せてください</h2>
+  <p>あなたのタグの組み方を、X で <b>#ポンとにっき</b> を付けて見せてください。</p>
+
+  <h2>ダウンロード</h2>
+  <p class="stores">
+    <a href="https://apps.apple.com/jp/app/id6799875058">App Store(広告つき版)</a>
+    <a class="sub" href="https://apps.apple.com/jp/app/id6799877267">App Store(買い切り・¥300)</a>
+  </p>
+  <p class="stores">
+    <a href="https://play.google.com/store/apps/details?id=io.github.ttool.pontonikki.free&amp;referrer=utm_source%3Dsite%26utm_medium%3Dzukan%26utm_campaign%3Dbadge">Google Play(広告つき版)</a>
+    <a class="sub" href="https://play.google.com/store/apps/details?id=io.github.ttool.pontonikki&amp;referrer=utm_source%3Dsite%26utm_medium%3Dzukan%26utm_campaign%3Dpaid">Google Play(買い切り・¥300)</a>
+  </p>
+
+  
+  <p><a href="./diary.html">機能の一覧・よくある質問はこちら</a></p>
+</main>
+<footer>
+  運営: t_tool<br>
+  &copy; 2026 t_tool
+</footer>
+</body>
+</html>
