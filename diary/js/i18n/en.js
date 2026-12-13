@@ -477,4 +477,5 @@ export default {
   "この月を1枚にする": "Make a Month Card",
   "写真をのせる": "Show photos",
   "月の1枚のプレビュー": "Month Card preview",
+  "タグを押したときの動きと振動(スタンプの手ごたえ)": "Motion and vibration when you tap a tag (stamp feel)",
 };

@@ -93,9 +93,11 @@ export function initToday(ctx) {
     // タグスタンプ
     const on = new Set(entry?.tags ?? []);
     const byId = new Map(tags.map((t) => [t.id, t]));
+    ctx.stampPress?.setEnabled(settings.display.stampFeel);
     const toggleTag = async (tagId) => {
       const cur = (await ctx.stores.entries.get(today))?.tags ?? [];
       const next = cur.includes(tagId) ? cur.filter((id) => id !== tagId) : [...cur, tagId];
+      ctx.stampPress?.press({ tagId, wasOn: cur.includes(tagId), isOn: next.includes(tagId) }); // 振動はここで。動きは描き直しのあと
       await ctx.stores.entries.upsert(today, { tags: next });
       ctx.notifySaved?.();
       refresh();
@@ -110,6 +112,7 @@ export function initToday(ctx) {
     };
     // フォルダごとにまとめる(最初は閉じる)。未分類のタグは見出しなしで並べる(v1.06 PD FB)
     renderTagPalette({ foldersEl: els.tagFolders, looseEl: els.tags, tags, folders, makeStamp, isOn: (t) => on.has(t.id), openFolders });
+    ctx.stampPress?.apply(els.tagFolders, els.tags); // いま押したタグに、押しつけとにじみを付ける
     // フォルダのタグは「きょうのできごと」の下に「すべてのタグ」として並べる(2026-10-27 手描きの並び案・PD 了承)
     els.allTagsHint.hidden = els.tagFolders.hidden;
 
@@ -121,6 +124,7 @@ export function initToday(ctx) {
     if (freqIds.length > 0) {
       els.frequentWrap.hidden = false;
       els.frequent.replaceChildren(...freqIds.map((id) => makeStamp(byId.get(id))));
+      ctx.stampPress?.apply(els.frequent); // 同じタグが「よく使うタグ」にも出ているときは、そちらにも
     } else {
       els.frequentWrap.hidden = true;
       els.frequent.replaceChildren();
@@ -307,6 +311,7 @@ export function initToday(ctx) {
       );
     }
     renderHabitFold(habits, checks);
+    ctx.stampPress?.done();
   }
 
   // 「編集 ›」: 日課タブへ移って日課を編集する(PD 依頼 2026-10-18)

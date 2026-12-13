@@ -50,7 +50,7 @@ export const DEFAULT_SETTINGS = {
   // 月のまとめ通知(v1.1): 毎月1日に前月のまとめをローカル通知。既定ON(ネイティブのみ実動作)
   monthlySummary: { enabled: true },
   // 表示設定(v1.1): きょう画面の「連続◯日」バッジ。既定ON(PD FB 2026-10-05: 非表示にもできるように)
-  display: { streakBadge: true },
+  display: { streakBadge: true, stampFeel: true },
   // 初回起動の案内(v1.1)。done=false のときだけ出す。既存ユーザーは読み出し時に done 扱いへ移行する
   onboarding: { done: false },
   theme: 'shiro',
@@ -126,6 +126,8 @@ function normalizeSettings(raw, { fresh = false } = {}) {
     todayOrder: normalizeTodayOrder(raw.todayOrder),
     display: {
       streakBadge: !(typeof raw.display === 'object' && raw.display !== null && raw.display.streakBadge === false),
+      // スタンプを押す手ごたえ(動きと振動)。項目が無い=これまでの利用者・古いバックアップ → オン
+      stampFeel: !(typeof raw.display === 'object' && raw.display !== null && raw.display.stampFeel === false),
     },
     onboarding: {
       // 保存済み設定にこの項目が無い=v1.0 からの既存ユーザー → 案内済み扱い(更新で案内が出ない)。

@@ -267,6 +267,28 @@ input[type="time"], input[type="color"] { width: auto; }
   transform: scale(1.04);
 }
 
+/* スタンプを押す手ごたえ: 押したタグだけに、押しつける動き(途中だけわずかに傾く)と、インクのにじみの輪を付ける。
+   落ち着いたあとはまっすぐ(.on の scale(1.04) に戻る)。クラスは js/ui/stamp-press.js が描き直しのあとに付ける */
+@keyframes stamp-in {
+  0% { transform: scale(1.24) rotate(-5deg); }
+  55% { transform: scale(0.93) rotate(1.5deg); }
+  100% { transform: scale(1.04) rotate(0deg); }
+}
+@keyframes stamp-ink {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
+  100% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--accent) 0%, transparent); }
+}
+@keyframes stamp-out {
+  0% { transform: scale(1.04); }
+  50% { transform: scale(0.93); }
+  100% { transform: scale(1); }
+}
+.tag-stamp.stamp-in { animation: stamp-in .3s cubic-bezier(.3, 1.4, .5, 1), stamp-ink .42s ease-out; }
+.tag-stamp.stamp-out { animation: stamp-out .16s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .tag-stamp.stamp-in, .tag-stamp.stamp-out { animation: none; }
+}
+
 .tag-add-row { display: flex; gap: 8px; align-items: center; }
 .tag-add-row input { flex: 1; }
 
@@ -607,6 +629,9 @@ input[type="time"], input[type="color"] { width: auto; }
   justify-content: center;
   background: color-mix(in srgb, var(--bg) 88%, black);
   padding: 20px;
+  /* 広告つき版は上のバナー(ネイティブの広告。高さ = --ad-inset)がこの面の上に重なるので、その分だけ下げる。
+     広告のない版(買い切り版・web)は --ad-inset が 0 なので変わらない(2026-11-30 エミュレーター確認で、カードの画面の上がバナーに隠れていた) */
+  padding-top: calc(20px + var(--ad-inset));
 }
 
 .lock-card, .popup-card {
@@ -752,7 +777,7 @@ html:not([lang="ja"]) .card-tools.sticker-tools { flex-wrap: wrap; overflow-x: v
 /* 予定ダイアログは画面の上下のまん中に(2026-10-31 PD FB「上の方に来すぎて操作しづらく、枠も一部見切れていた」)。
    margin: auto で中央に置き、画面より高いとき(キーボードが出たときなど)は上から並べてスクロールできるようにする。
    上下はセーフエリア(時刻・ホームバー)の分だけ空ける */
-#plan-dialog { z-index: 230; align-items: flex-start; overflow-y: auto; padding-top: calc(20px + env(safe-area-inset-top, 0px)); padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+#plan-dialog { z-index: 230; align-items: flex-start; overflow-y: auto; padding-top: calc(20px + env(safe-area-inset-top, 0px) + var(--ad-inset)); padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
 /* 確認ポップアップと処理中は、どのダイアログ(z-index 230)より上に出す(予定の削除確認がダイアログの下に隠れた) */
 #confirm-popup { z-index: 300; }
 #loading-overlay { z-index: 310; }

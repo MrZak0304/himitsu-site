@@ -119,6 +119,8 @@ export async function initOnboarding(ctx, { onDone } = {}) {
           b.onclick = async () => {
             const today = ctx.todayKey();
             const cur = (await ctx.stores.entries.get(today))?.tags ?? [];
+            // 案内を閉じたあとのきょう画面で、押したタグに手ごたえの動きが付く(振動はここで)
+            ctx.stampPress?.press({ tagId: tag.id, wasOn: cur.includes(tag.id), isOn: true });
             if (!cur.includes(tag.id)) await ctx.stores.entries.upsert(today, { tags: [...cur, tag.id] });
             await finish();
             ctx.notifySaved?.();

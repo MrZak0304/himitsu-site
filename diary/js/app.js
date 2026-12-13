@@ -23,6 +23,7 @@ import { initOnboarding } from './ui/onboarding.js';
 import { takeReturnTo, followLocaleForBuiltinTags } from './ui/language.js';
 import { createCardDialog } from './ui/card-dialog.js';
 import { createMonthCardDialog } from './ui/month-card-dialog.js';
+import { createStampPress } from './ui/stamp-press.js';
 import { createPlanDialog } from './ui/plan-dialog.js';
 import { createEmojiPicker } from './ui/emoji-picker.js';
 import { createCardList } from './ui/card-list.js';
@@ -193,6 +194,7 @@ async function main() {
   ctx.cardList = createCardList(ctx); // 日記内に保存したカードの一覧(v1.05)。きょう/日別詳細で共用
   ctx.cardDialog = createCardDialog(ctx); // きょうの1枚カード(v1.1)。きょう/ふりかえり詳細から開く
   ctx.monthCardDialog = createMonthCardDialog(ctx); // 月の1枚。ふりかえり(ロックの内側)から開く
+  ctx.stampPress = createStampPress(); // スタンプを押す手ごたえ(にじみ・押しつけ・振動)。きょう・日付の編集・初回案内で共用
   ctx.planDialog = createPlanDialog(ctx); // 予定の追加・編集(v1.06)。きょう/ふりかえり詳細から開く
   ctx.emojiPicker = createEmojiPicker(); // 絵文字のポップアップ(2026-10-27)。タグ・できごとの「🎉▾」から開く
 
@@ -239,6 +241,7 @@ async function main() {
   const settingsUI = initSettings(ctx);
 
   const initialSettings = await stores.settings.get();
+  ctx.stampPress.setEnabled(initialSettings.display.stampFeel);
   applyTheme(initialSettings, BUILD.variant);
   applyBackgroundImage(initialSettings, BUILD.variant, pipeline.store).catch(() => {});
   initAds();

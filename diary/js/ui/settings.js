@@ -35,6 +35,7 @@ export function initSettings(ctx) {
     monthlyEnabled: $('monthly-enabled'),
     planReminderTime: $('plan-reminder-time'),
     streakBadge: $('streak-badge-enabled'),
+    stampFeel: $('stamp-feel-enabled'),
     todayOrderList: $('today-order-list'),
     todayOrderReset: $('today-order-reset'),
     langChoices: $('lang-choices'),
@@ -690,9 +691,17 @@ export function initSettings(ctx) {
   els.reminderEnabled.onchange = saveReminder;
   els.reminderTime.onchange = saveReminder;
   // 表示(v1.1): 連続バッジのON/OFF
+  // merge は項目ごとの置き換えなので、display はいまの値に重ねて保存する(片方を変えて、もう片方を既定に戻さない)
   els.streakBadge.onchange = async () => {
-    await ctx.stores.settings.merge({ display: { streakBadge: els.streakBadge.checked } });
+    const cur = await ctx.stores.settings.get();
+    await ctx.stores.settings.merge({ display: { ...cur.display, streakBadge: els.streakBadge.checked } });
     ctx.refreshToday?.();
+  };
+  // 表示: スタンプを押す手ごたえ(動きと振動)のON/OFF
+  els.stampFeel.onchange = async () => {
+    const cur = await ctx.stores.settings.get();
+    const s = await ctx.stores.settings.merge({ display: { ...cur.display, stampFeel: els.stampFeel.checked } });
+    ctx.stampPress?.setEnabled(s.display.stampFeel);
   };
   // きょう画面の並び(2026-10-28 PD)。「↑」「↓」で入れ替え、すぐきょう画面に反映する
   const TODAY_BLOCK_LABELS = {
@@ -1476,6 +1485,7 @@ export function initSettings(ctx) {
     els.planReminderTime.value = s.planReminder.time;
     els.monthlyEnabled.checked = s.monthlySummary.enabled;
     els.streakBadge.checked = s.display.streakBadge;
+    els.stampFeel.checked = s.display.stampFeel;
     renderTodayOrder(s.todayOrder);
     await Promise.all([refreshFolders(), refreshTags(), refreshLock(), refreshCharacters(), refreshThemes(), refreshLines()]);
   }

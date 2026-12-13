@@ -60,10 +60,12 @@ export function createDayEditor(ctx, { onChange } = {}) {
     const makeStamp = (tag) => {
       const b = document.createElement('button');
       b.className = `tag-stamp${on.has(tag.id) ? ' on' : ''}`;
+      b.dataset.tagId = tag.id;
       b.textContent = tag.name;
       b.onclick = async () => {
         const cur = (await ctx.stores.entries.get(date))?.tags ?? [];
         const next = cur.includes(tag.id) ? cur.filter((id) => id !== tag.id) : [...cur, tag.id];
+        ctx.stampPress?.press({ tagId: tag.id, wasOn: cur.includes(tag.id), isOn: next.includes(tag.id) });
         await ctx.stores.entries.upsert(date, { tags: next });
         ctx.notifySaved?.();
         onChange?.();
@@ -73,6 +75,8 @@ export function createDayEditor(ctx, { onChange } = {}) {
     };
     // きょうと同じく、フォルダごとにまとめる(v1.06 PD FB)
     renderTagPalette({ foldersEl: els.tagFolders, looseEl: els.tags, tags, folders, makeStamp, isOn: (t) => on.has(t.id), openFolders });
+    ctx.stampPress?.apply(els.tagFolders, els.tags); // いま押したタグに、押しつけとにじみを付ける
+    ctx.stampPress?.done();
 
     // 本文
     if (document.activeElement !== els.text) els.text.value = entry?.text ?? '';

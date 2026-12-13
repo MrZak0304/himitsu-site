@@ -483,4 +483,5 @@ export default {
   "この月を1枚にする": "Hacer la tarjeta del mes",
   "写真をのせる": "Mostrar fotos",
   "月の1枚のプレビュー": "Vista previa de la tarjeta del mes",
+  "タグを押したときの動きと振動(スタンプの手ごたえ)": "Animación y vibración al tocar una etiqueta (efecto de sello)",
 };
