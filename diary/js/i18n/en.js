@@ -478,4 +478,12 @@ export default {
   "写真をのせる": "Show photos",
   "月の1枚のプレビュー": "Month Card preview",
   "タグを押したときの動きと振動(スタンプの手ごたえ)": "Motion and vibration when you tap a tag (stamp feel)",
+  "ご意見・ご要望を送る": "Send feedback",
+  "ポンとにっき へのご意見": "Feedback on PonNikki",
+  "(ここにご意見をお書きください)": "(Write your feedback here)",
+  "アプリの版": "App version",
+  "ビルドの種類": "Edition",
+  "端末の種類": "Device type",
+  "表示の言語": "Display language",
+  "メールアプリが開かないときは、{0} へお送りください。": "If your mail app does not open, please write to {0}.",
 };

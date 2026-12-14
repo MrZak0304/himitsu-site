@@ -484,4 +484,12 @@ export default {
   "写真をのせる": "Mostrar fotos",
   "月の1枚のプレビュー": "Vista previa de la tarjeta del mes",
   "タグを押したときの動きと振動(スタンプの手ごたえ)": "Animación y vibración al tocar una etiqueta (efecto de sello)",
+  "ご意見・ご要望を送る": "Enviar comentarios",
+  "ポンとにっき へのご意見": "Comentarios sobre PonNikki",
+  "(ここにご意見をお書きください)": "(Escribe aquí tus comentarios)",
+  "アプリの版": "Versión de la app",
+  "ビルドの種類": "Edición",
+  "端末の種類": "Tipo de dispositivo",
+  "表示の言語": "Idioma de la app",
+  "メールアプリが開かないときは、{0} へお送りください。": "Si no se abre tu app de correo, escribe a {0}.",
 };

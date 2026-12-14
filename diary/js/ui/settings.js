@@ -10,6 +10,7 @@ import { buildLabel, whenAdsReady, privacyOptionsAvailable, openPrivacyOptions }
 import { deliverBackup, BACKUP_EXT, BACKUP_PREFIX } from '../backup-io.js';
 import { syncReminder } from '../notifications.js';
 import { reviewAvailable, openStoreReview } from '../review.js';
+import { feedbackUrl, appVersionLabel, FEEDBACK_ADDRESS } from '../feedback.js';
 import { todayKey } from '../core/dates.js';
 import { tagUsage } from '../core/tags-usage.js';
 import { tagSlotInfo } from '../core/tag-slots.js';
@@ -77,6 +78,8 @@ export function initSettings(ctx) {
     purchaseGroup: $('purchase-group'),
     aboutBuild: $('about-build'),
     privacyLink: $('privacy-link'),
+    feedbackLink: $('feedback-link'),
+    feedbackNote: $('feedback-note'),
     rateAppBtn: $('rate-app-btn'),
     rateAppNote: $('rate-app-note'),
     adPrivacyBtn: $('ad-privacy-btn'),
@@ -1461,6 +1464,17 @@ export function initSettings(ctx) {
   els.purchaseGroup.hidden = ctx.variant !== 'free';
   els.aboutBuild.textContent = tr('ビルド: {0}', buildLabel());
   els.privacyLink.href = privacyPolicyUrl(); // 表示の言語のページ(英語は en/、韓国語は ko/、中国語は zh-Hans/、スペイン語は es/、ポルトガル語は pt-BR/)
+  // ご意見・ご要望を送る(v1.18): メールアプリを開くだけ。アプリからは何も送信しない。
+  // 版はネイティブでだけ取れるので、取れたらリンクに足す(取れなくてもリンクは使える)
+  els.feedbackLink.href = feedbackUrl();
+  appVersionLabel().then((v) => {
+    if (v) els.feedbackLink.href = feedbackUrl(v);
+  });
+  els.feedbackLink.onclick = () => {
+    // メールアプリが無い端末では何も起きないので、押したあとに宛先を見せる(リンクの動きは止めない)
+    els.feedbackNote.textContent = tr('メールアプリが開かないときは、{0} へお送りください。', FEEDBACK_ADDRESS);
+    els.feedbackNote.hidden = false;
+  };
   // アプリを評価する(2026-10-21 マーケ施策): ストアのレビュー画面を開く。Web(デモ)では出さない
   els.rateAppBtn.hidden = !reviewAvailable();
   els.rateAppBtn.onclick = async () => {
